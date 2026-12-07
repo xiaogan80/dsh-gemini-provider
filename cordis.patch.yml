@@ -1,0 +1,3 @@
+- insert:
+    - id: dsh-gemini-provider
+      name: dsh-gemini-provider

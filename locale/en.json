@@ -1,0 +1,6 @@
+{
+  "meta": {
+    "title": "Google Gemini",
+    "description": "Connect the official Gemini API. Paste an API key, choose which Gemini models appear in the chat model picker, and use them from any session."
+  }
+}

@@ -1,0 +1,6 @@
+{
+  "meta": {
+    "title": "Google Gemini",
+    "description": "接入 Gemini 官方 API：在设置里粘贴 API Key、勾选要显示的 Gemini 模型，然后在会话的模型选择器中使用。"
+  }
+}

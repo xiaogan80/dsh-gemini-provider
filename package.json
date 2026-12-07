@@ -1,0 +1,73 @@
+{
+  "name": "dsh-gemini-provider",
+  "version": "0.1.0",
+  "description": "Official Google Gemini provider for DeepSeek Harness: its own Settings page, model discovery, usage detail",
+  "type": "module",
+  "license": "MIT",
+  "author": "yingweigan",
+  "keywords": [
+    "dsh-plugin",
+    "deepseek-harness",
+    "gemini",
+    "google",
+    "llm",
+    "provider"
+  ],
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/xiaogan80/dsh-gemini-provider.git"
+  },
+  "homepage": "https://github.com/xiaogan80/dsh-gemini-provider#readme",
+  "bugs": {
+    "url": "https://github.com/xiaogan80/dsh-gemini-provider/issues"
+  },
+  "main": "./src/index.js",
+  "icon": "./icon.svg",
+  "exports": {
+    ".": "./src/index.js",
+    "./client": "./src/client.js",
+    "./package.json": "./package.json",
+    "./locale/*.json": "./locale/*.json",
+    "./icon": "./icon.svg"
+  },
+  "files": [
+    "src",
+    "locale",
+    "icon.svg",
+    "cordis.patch.yml",
+    "README.md",
+    "LICENSE"
+  ],
+  "engines": {
+    "node": ">=22.19.0"
+  },
+  "scripts": {
+    "test": "node tests/smoke-host.mjs && node tests/smoke-usage.mjs && node tests/smoke-tools.mjs && node tests/smoke-history.mjs && node tests/smoke-catalog.mjs && node tests/smoke-diagnose.mjs"
+  },
+  "peerDependencies": {
+    "@deepseek-ai/cordis": "*",
+    "@deepseek-ai/schemastery": "*",
+    "@deepseek-ai/dsh-llm": "*",
+    "@deepseek-ai/dsh-llm-pi-ai": "*",
+    "@deepseek-ai/dsh-client-connection": "*",
+    "@earendil-works/pi-ai": "*"
+  },
+  "dsh": {
+    "bundle": {
+      "patch": "./cordis.patch.yml"
+    },
+    "client": {
+      "platform": "web",
+      "immediately": true,
+      "external": [
+        "react"
+      ],
+      "inject": [
+        "@deepseek-ai/dsh-client-connection",
+        "@deepseek-ai/dsh-client-ui-renderer",
+        "@deepseek-ai/dsh-client-ui-settings",
+        "@deepseek-ai/dsh-client-ui-settings-general"
+      ]
+    }
+  }
+}
